@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 import json
 import re
+from networks import diagram, models
 
 source = Path(__file__).parent
 parts = ['认识世界模型', '从像素学习状态', '在模型里决策', '生成与空间记忆', '真机、评测与复现']
@@ -43,6 +44,10 @@ def render(number, lines, lab):
             headings.append(f'<a href="#{anchor}">{title}</a>')
             item = f'<h2 id="{anchor}">{title}</h2>'
             md = '#' + block
+        elif block.startswith('@架构 '):
+            key = block.split()[1]
+            item, md = diagram(key)
+            headings.append(f'<a href="#net-{key}">架构图　{models[key][0]}</a>')
         elif block.startswith('> '):
             caption, *paths = block.splitlines()
             item = f'<figure class="architecture"><figcaption>{caption[2:]}</figcaption>'
@@ -68,7 +73,7 @@ def render(number, lines, lab):
             item += '</table></div>'
             rows.insert(1,'|'+'---|'*(rows[0].count('|')-1))
             md = '\n'.join(rows)
-            if number == 17:
+            if number == 17 and rows[0].startswith('| 任务 '):
                 item += chart('V-JEPA 2-AC · 两间实验室的平均成功率（原论文表 2）',
                               [('到达',100),('抓杯',65),('抓盒',25),('抓放杯子',80),('抓放盒子',65)])
         elif block.startswith('? '):
@@ -82,17 +87,28 @@ def render(number, lines, lab):
         elif block.startswith('@'):
             items = []
             md = ''
+            notes = []
             for line in block.splitlines():
                 if line.startswith('@图 '):
-                    items.append(lab(line.split()[1]))
+                    code = line.split()[1]
+                    items.append(lab(code))
+                    if code == 's4_2':
+                        notes.append('[短片 · 滚动预测与逐步校正](source/rollout.mp4)')
+                    else:
+                        notes.append(f'[交互图 · {code[1:].replace("_", ".")}](index.html#graph-{code})')
                 elif line.startswith('@工作室 '):
-                    items.append(f'<div id="embed{line.split()[1]}"></div>')
+                    code = line.split()[1]
+                    items.append(f'<div id="embed{code}"></div>')
+                    notes.append(f'[交互实验 · {code.replace("_", ".")}](index.html#lab{code})')
+                    if code == '17_1':
+                        notes.append('[短片 · 传感器时间同步](addon/sync.mp4)')
                 elif line == '@试车':
                     items.append(cart(number))
                     md = '小车算例取 x = 0、v = 0.5，种子 0 拟合得到 α ≈ 0.8053、β ≈ 0.1986。将动作固定为 −1、0、1，分别递推四次。[交互演示](index.html#cart'+str(number)+')'
                 elif line == '@记忆':
                     caption = 'DreamerV3 的两条路径。看到图像时从后验采样，在想象里从橙色虚线所示的先验采样。每一拍只选其中一个 z。图中略去训练时的图像解码头。'
-                    items.append('<figure class="rssm">' + (source/'rssm.svg').read_text('utf8')
+                    headings.append('<a href="#net-dreamerv3">架构图　DreamerV3</a>')
+                    items.append('<figure class="rssm" id="net-dreamerv3"><strong>架构图　DreamerV3 · 从回放进入想象</strong>' + (source/'rssm.svg').read_text('utf8')
                                  + '<figcaption>' + caption + '</figcaption></figure>')
                     md = '![DreamerV3 架构](source/rssm.svg)\n\n' + caption
                 elif line == '@电影':
@@ -110,6 +126,7 @@ def render(number, lines, lab):
                 else:
                     raise ValueError(line)
             item = ''.join(items)
+            md = '\n\n'.join([*notes, md]).strip()
         else:
             item = f'<p>{content}</p>'
         html.append(item)
@@ -128,11 +145,13 @@ def course(lab):
         if n%4 == 1:
             contents.append(f'<h3>{part}</h3>')
         html, markdown, headings = render(n,text,lab)
+        html = html.replace('<div class="papers">', f'<h2 id="refs{n}">本章文献与资料</h2><div class="papers">', 1)
+        headings += f'<a href="#refs{n}">本章文献与资料</a>'
         name = f'第 {n} 章　{title}'
         contents.append(f'<details data-chapter="ch{n}"><summary><a href="#ch{n}">{name}</a></summary>{headings}</details>')
         prev = f'<a href="#ch{n-1}">← 上一章</a>' if n>1 else '<span></span>'
-        forward = f'<a href="#ch{n+1}">下一章 →</a>' if n<20 else '<a href="#preface">进入配套讲义 →</a>'
+        forward = f'<a href="#ch{n+1}">下一章 →</a>' if n<20 else '<span></span>'
         body.append(f'<article class="lesson" id="ch{n}"><div class="eyebrow">{part}　 /　 第 {n} 章</div>'
-                    f'<h1>{title}</h1>{html}<footer>{prev}<a href="#notes{n}">配套推导与习题</a>{forward}</footer></article>')
+                    f'<h1>{title}</h1>{html}<footer>{prev}<a href="#ch{n}">本章开头</a>{forward}</footer></article>')
         md.append('## '+name+'\n\n'+markdown)
     return ''.join(contents), ''.join(body), md

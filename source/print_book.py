@@ -11,21 +11,22 @@ with sync_playwright() as api:
     page.goto((root / "index.html").as_uri(), wait_until="load")
     assert not errors, errors
     assert page.locator(".lesson").count() == 20
-    assert page.locator(".lesson .architecture").count() == 21
+    assert page.locator(".network svg").count() == 14
+    assert page.locator(".network .guide").count() == 42
+    assert page.locator(".rssm svg").count() == 1
     assert page.locator(".media svg, .studio svg").count() == 24
     page.emulate_media(media="print")
     page.evaluate("""() => {
         document.title = '世界模型原理与方法'
         const front = document.createElement('section')
         front.className = 'front'
-        front.innerHTML = '<h1>世界模型原理与方法</h1><p>从第一步预测到真机操作</p>'
+        front.innerHTML = '<h1>世界模型原理与方法</h1><p>从 World Models 的赛车控制器到 V-JEPA 2-AC 的机械臂</p>'
         document.querySelectorAll('.lesson').forEach((node,i) => {
             const link = document.createElement('a')
             link.href = '#' + node.id
             link.textContent = (i+1).toString().padStart(2,'0') + '　' + node.querySelector('h1').textContent
             front.append(link)
         })
-        front.insertAdjacentHTML('beforeend','<p>配套讲义　·　推导、算例、习题与解答、参考文献</p>')
         document.querySelector('main').prepend(front)
         document.querySelectorAll('article').forEach(node => node.hidden=false)
         document.querySelectorAll('.studio,.media,.cart').forEach(node => {

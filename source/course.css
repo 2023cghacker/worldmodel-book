@@ -71,3 +71,33 @@ article.lesson h1{font-family:var(--ui);font-weight:700;line-height:1.34;margin-
  .route strong,.route span{font-size:10pt}
  .lesson>aside{margin:10pt 0}
 }
+.network{margin:24px 0 32px}
+.network figure{margin:0 0 14px}
+.network svg{display:block;width:100%}
+.network figcaption{font-weight:bold;color:var(--j);margin:0 0 10px;font-size:17px}
+.network g,.network polyline{transition:opacity .2s}
+.network .dim{opacity:.26}
+.guide{margin:16px 0}
+.guide button{font-size:17px;font-weight:bold;color:var(--j);text-align:left;padding:3px 0}
+.guide button[aria-pressed=true]{color:#aa4518}
+.guide p{margin:4px 0;font:17px/1.85 var(--ui)}
+@media(max-width:600px){
+ .network figure{margin-inline:-3vw}
+ .network figcaption{padding:0 3vw;font-size:15px}
+ .guide p{font-size:16px}
+}
+@media print{
+ .network{margin:12pt 0}
+ .network figure{max-width:565px;margin:0 auto 8pt}
+ .network figcaption,.guide button{font-size:11pt}
+ .guide{break-inside:avoid;margin:6pt 0}
+ .guide p{font:10.5pt/1.6 var(--ui)}
+ .network .dim{opacity:1}
+}
+@media screen and (min-width:601px){
+ .reader{padding-top:32px}
+ #ch1 .eyebrow{margin-bottom:8px}
+ #ch1 h1{margin-bottom:12px}
+ #ch1 .network{margin-top:15px}
+ #ch1>p:first-of-type{line-height:1.65;margin-bottom:12px}
+}
