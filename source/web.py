@@ -67,3 +67,6 @@ src='''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name=
 (dest/'index.html').write_text(src,'utf8')
 (dest/'世界模型原理与方法.md').write_text('\n\n'.join(md),'utf8')
 print('web',len(src),'labs',src.count('<details class="media"'))
+
+import subprocess,sys
+subprocess.run([sys.executable,str(dest/'addon'/'install.py'),str(dest/'index.html')],check=True)
