@@ -77,25 +77,20 @@ const labs=[
  ;[1,8,16,24,32].forEach(i=>txt(X(i),239,i,M));dot(X(k),Y(q(k)),7,G)
  return ['至少一次命中',pct(q(k)),'假设每次抽样独立且命中率相同。至少一次命中的概率为 1−(1−p)ᴷ。横轴为抽样次数。','保持单次命中率为 10%，比较 K = 1 和 K = 20。若只能执行一条轨迹，还需要什么信息来挑选它？']
 }]]
-const menu=labs.map(([id,t])=>`<option value="lab${id}">${id.replace('_','.')}　${t}</option>`).join('')
-labs.forEach(([id,title,...params],i)=>{
+labs.forEach(([id,title,...params])=>{
  const calc=params.pop(),key='lab'+id,sec=document.getElementById('s'+id)
- const page=document.createElement('article')
- page.id=key;page.className='studio';page.hidden=true
- const anchor=document.createElement('a')
- anchor.className='entry';anchor.href='#'+key;anchor.textContent='实验室　/　'+title+'　↗'
- sec.after(anchor)
- page.innerHTML=`<div class="switch"><a href="#s${id}">← 返回 ${id.replace('_','.')}</a><select aria-label="切换实验">${menu}</select></div>
- <div class="kicker">交互实验　 /　 ${String(i+1).padStart(2,'0')}　—　10</div><h1>${title}</h1>
+ const chapter=sec.closest('article'),experiment=document.createElement('section')
+ experiment.id=key;experiment.className='studio';experiment.setAttribute('aria-labelledby',key+'-title')
+ experiment.innerHTML=`<h3 id="${key}-title">${title}</h3>
  <div class="plate"><svg role="img" aria-label="${title}" viewBox="0 0 600 262"></svg>
  <div class="metric" aria-live="polite"></div></div>
  <div class="sliders">${[0,5].map(j=>`<label><output></output>${params[j]}<input type="range" min="${params[j+1]}" max="${params[j+2]}" step="${params[j+3]}" value="${params[j+4]}"></label>`).join('')}</div>
  <div class="explain"></div><div class="row"><b>试一试</b><span><button class="play">播放变化</button>　<button class="reset">恢复初值</button></span></div><div class="task"></div>
- ${id=='17_1'?'<details><summary>短片　时间差如何变成距离　·　00:18</summary><video controls playsinline preload="none" aria-label="匀速运动的传感器同步演示，字幕版无声" src="data:video/mp4;base64,__FILM__"></video></details>':''}
- <div class="switch"><a href="#s${id}">回到正文</a><a href="#lab${labs[(i+1)%labs.length][0]}">${i===9?'首个':'下一个'}实验 →</a></div>`
- document.querySelector('main').append(page)
- const get=s=>page.querySelector(s),inputs=[...page.querySelectorAll('input')]
- get('select').value=key;get('select').onchange=e=>{location.hash=e.target.value;e.target.value=key}
+ ${id=='17_1'?'<figure class="studio-film"><figcaption>时间差如何变成距离 · 18 秒</figcaption><video controls playsinline preload="metadata" aria-label="匀速运动的传感器同步演示，字幕版无声" src="data:video/mp4;base64,__FILM__"></video></figure>':''}`
+ let next=sec.nextElementSibling
+ while(next&&!next.matches('h2, footer')&&!(next.matches('h3')&&next.textContent==='习题与推导'))next=next.nextElementSibling
+ chapter.insertBefore(experiment,next)
+ const get=s=>experiment.querySelector(s),inputs=[...experiment.querySelectorAll('input')]
  function update(){
   art=''
   let [label,value,desc,task]=calc(...inputs.map(el=>{el.parentElement.querySelector('output').value=el.value;return +el.value}))
@@ -113,7 +108,7 @@ labs.forEach(([id,title,...params],i)=>{
   play.textContent='暂停'
   const start=performance.now()
   function tick(now){
-   if(page.hidden){stop();return}
+   if(chapter.hidden){stop();return}
    let t=Math.min(1,Math.max(0,(now-start)/6500))
    if(id==='14_1')t=1-t
    slider.value=+slider.min+t*(slider.max-slider.min)

@@ -1,10 +1,6 @@
-.entry{display:block;font:15px/1.6 var(--ui);padding:10px 14px;border-left:3px solid var(--j);background:var(--wash);margin:12px 0 20px}
-.studio{max-width:660px;margin:-26px auto 0;font:16px/1.75 var(--ui)}
-.studio .switch,.studio .metric,.studio .row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
-.studio .switch:last-child{margin-top:32px;border-top:1px solid var(--rule);padding-top:18px}
-.studio select{font:inherit;max-width:62%;color:var(--j);border:none;background:transparent;padding:8px 0;text-overflow:ellipsis;cursor:pointer}
-.studio .kicker{color:var(--j);font-size:13px;letter-spacing:.13em;margin:26px 0 6px}
-.studio h1{margin:0 0 21px;font-size:clamp(24px,4vw,36px)}
+.studio{margin:32px 0;padding:20px 0;border-block:1px solid var(--rule);font:16px/1.75 var(--ui)}
+.studio .metric,.studio .row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+.studio h3{margin:0 0 16px}
 .plate{background:linear-gradient(145deg,#f3f8f4,#ecf3ee);border:1px solid #d7e4da;border-radius:16px;overflow:hidden}
 .studio svg,.studio video{width:100%;display:block;font-family:var(--ui)}
 .studio .metric{background:#124941;color:white;padding:9px 24px}
@@ -17,8 +13,8 @@
 .studio .explain{color:#48625c}
 .studio .row{margin:16px 0 4px;border-top:1px solid var(--rule);padding-top:12px;color:var(--j)}
 .studio button{font-size:14px;padding-right:0}
-.studio details{margin-top:20px;color:var(--j)}
-.studio video{margin-top:12px;border:1px solid var(--rule)}
-@media(max-width:600px){.studio{margin-top:-15px}.studio .sliders{grid-template-columns:1fr;gap:8px;margin:15px 0}.studio .metric{padding:6px 15px}.studio .switch{font-size:14px}.studio .kicker{margin-top:18px}.tools a.studioLink{display:block}.bar{gap:2px}.brand{font-size:clamp(13px,4vw,16px)}.tools{gap:2px}.tools button{padding:4px}.studio svg text{font-weight:500}}
+.studio-film{margin:24px 0 0;color:var(--j)}
+.studio video{margin-top:8px;border:1px solid var(--rule)}
+@media(max-width:600px){.studio .sliders{grid-template-columns:1fr;gap:8px;margin:15px 0}.studio .metric{padding:6px 15px}.studio svg text{font-weight:500}}
 @media(max-width:365px){.tools{font-size:12px}#font{font-size:16px}}
-@media print{article.studio[hidden],.entry{display:none!important}}
+@media print{.studio{display:none}}
