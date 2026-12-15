@@ -45,3 +45,9 @@
     python source/web.py
 
 source/master.json 是正文数据，fig.json 为纸面插图数据。排版程序生成 PDF 和 positions.json，网页程序生成单文件网页及 Markdown。编辑正文请先备份，重排后请复核目录页数及图文位置。
+
+## 项目交接
+
+后续维护以 GitHub 的 `world-model-handoff` 分支为入口。Stock 的提交 `2203e9a` 保存了二十章教材修订稿和配套算例。Kaven 的提交 `1656908` 在同一历史上加入十个交互实验、同步短片和离线网页构建。
+
+网页版从 `index.html` 打开。维护网页时，先运行 `python source/web.py` 重建，再检查目录、实验室入口和第 17.1 节短片。修改配套算例后，运行 `python experiments/checks.py`，并与 `experiments/verified.txt` 对照。
