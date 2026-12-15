@@ -20,6 +20,18 @@ h1{font:700 2.28rem/1.46 var(--serif);letter-spacing:.01em;margin:0 0 34px}
 h2{font:600 1.62rem/1.55 var(--ui);border-top:1px solid var(--rule);padding:34px 0 0;margin:55px 0 22px}
 h3{margin:1.65em 0 .65em;font:600 1.18rem/1.6 var(--ui)}
 article p{font:var(--sz)/1.97 var(--serif);margin:0 0 1.05em;text-align:justify}
+.model-case{margin:24px 0 36px;padding:20px clamp(14px,3vw,24px);background:var(--wash);border:1px solid var(--rule);border-radius:12px}
+.model-case>h2,.model-case>h3{margin-top:0}
+.model-case>p:last-child{margin-bottom:0}
+.model-diagram{margin:20px 0;font:14px/1.55 var(--ui)}
+.model-diagram figcaption{font-weight:700;margin-bottom:12px}
+.model-path{margin:0 0 12px}
+.model-path>div{display:flex;align-items:stretch;gap:6px;margin-top:5px}
+.model-node{flex:1;min-width:0;padding:8px;background:#fff;border:1px solid var(--rule);border-radius:6px;overflow-wrap:anywhere}
+.model-node b{display:block;color:var(--j)}
+.model-arrow{align-self:center;color:var(--j)}
+.model-case .model-source{font:14px/1.5 var(--ui)}
+@media(max-width:600px){.model-path>div{flex-direction:column}.model-arrow{transform:rotate(90deg)}}
 article .note,.discuss{font:calc(var(--sz) * .88)/1.85 var(--ui);color:var(--mut)}
 article .prob,article .ans{font-size:calc(var(--sz) * .95)}
 .prob a,.ans a{color:inherit}

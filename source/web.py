@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape as esc
 import json,base64,zipfile
+from model_cases import CASES, OVERVIEW
 p=Path(__file__).parent
 dest=p.parent
 def rd(f):return (p/f).read_text('utf-8-sig')
@@ -41,6 +42,7 @@ for j,(a,b) in enumerate(zip(starts,starts[1:])):
  if mode:toc+=f'<details data-chapter="{id}"><summary><a href="#{id}">{name}</a></summary>'
  else:toc+=f'<a href="#{id}">{name}</a>'
  body+=f'<article id="{id}"><div class="eyebrow">{label}　·　PDF 第 {pos[id]} 页</div><h1>{s}</h1>'
+ if id=='ch1':body+=OVERVIEW
  md+=['## '+name];current=''
  for r in rows:
   t=r['t'];z=r['id'];s=r['s'];e=esc(s);url=r['url']
@@ -58,6 +60,7 @@ for j,(a,b) in enumerate(zip(starts,starts[1:])):
   att=f' id="{z}"' if z else ''
   e=e.replace('⏎','<br>')
   body+=f'<{tag}{att} class="{t}">{e}</{tag}>'
+  if z in CASES:body+=CASES[z]
   if t=='table':z1=['| '+row.replace('|',' | ')+' |' for row in s.splitlines()];z1.insert(1,'| --- | ---: |');md+=['\n'.join(z1)]
   else:md+=[{'h2':'### ','h3':'#### ','div':'> '}.get(tag,'')+(f'[{s}]({url})' if url.startswith('http') else s.replace('⏎','  \n> '))]
  if mode:toc+='</details>'
