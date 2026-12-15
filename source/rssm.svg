@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 684 476" role="img" aria-label="DreamerV3 从观测后验切换到想象先验，行动者反馈到下一拍">
+  <defs>
+    <marker id="rssm-head" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#316d62" d="M0 0 7 3.5 0 7Z"/></marker>
+    <marker id="rssm-imagine" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#b75928" d="M0 0 7 3.5 0 7Z"/></marker>
+  </defs>
+  <rect width="684" height="476" rx="12" fill="#f0f5f0"/>
+  <g fill="#fff" stroke="#b6d3c7">
+    <rect x="24" y="22" width="184" height="58" rx="9"/>
+    <rect x="24" y="124" width="184" height="66" rx="9"/>
+    <rect x="244" y="124" width="188" height="66" rx="9"/>
+    <rect x="244" y="22" width="188" height="58" rx="9"/>
+    <rect x="468" y="124" width="190" height="66" rx="9" stroke="#b75928" fill="#fff3e6"/>
+    <rect x="244" y="255" width="188" height="64" rx="9" fill="#12554b"/>
+    <rect x="24" y="379" width="184" height="68" rx="9"/>
+    <rect x="244" y="379" width="188" height="68" rx="9"/>
+    <rect x="468" y="379" width="190" height="68" rx="9"/>
+  </g>
+  <g fill="none" stroke="#316d62" stroke-width="2" marker-end="url(#rssm-head)">
+    <path d="M116 80V124"/><path d="M208 157H244"/><path d="M338 80V124"/>
+    <path d="M116 190V287H244"/><path d="M338 190V255"/>
+    <path d="M338 319V379"/><path d="M282 319V347H116V379"/><path d="M394 319V347H563V379"/>
+    <path d="M24 414H10V51H24"/>
+  </g>
+  <g fill="none" stroke="#b75928" stroke-dasharray="6 4" stroke-width="2" marker-end="url(#rssm-imagine)">
+    <path d="M116 124V101H563V124"/><path d="M563 190V287H432"/>
+  </g>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle" fill="#183e37">
+    <text x="116" y="46">上一拍状态与动作</text><text x="116" y="68">h, z, a</text>
+    <text x="338" y="46">真实观测</text><text x="338" y="68">相机画面 x</text>
+    <text x="116" y="151">循环网络</text><text x="116" y="176">更新记忆 h</text>
+    <text x="338" y="151">编码器 q(z∣h, x)</text><text x="338" y="176">采样后验</text>
+    <text x="563" y="151" fill="#99461e">动力学 p(z∣h)</text><text x="563" y="176" fill="#99461e">采样先验</text>
+    <text x="369" y="229" fill="#316d62">观测</text><text x="584" y="229" fill="#99461e">想象</text>
+    <text x="338" y="281" fill="white">模型状态</text><text x="338" y="305" fill="white">拼接 h 与 z</text>
+    <text x="116" y="406">行动者 π</text><text x="116" y="431">给出下一动作</text>
+    <text x="338" y="406">预测头</text><text x="338" y="431">奖励、继续概率</text>
+    <text x="563" y="406">评论家 V</text><text x="563" y="431">估计后续回报</text>
+    <text x="563" y="50" fill="#99461e">虚线表示想象路径</text>
+  </g>
+</svg>

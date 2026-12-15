@@ -1,73 +1,58 @@
 # 世界模型原理与方法
 
-**从观测中估计状态，在模型中预演行动，再用预测辅助决策。**
+**一辆向右滑行的小车，现在反向施力，四拍后会停在哪里？**
 
-一部中文世界模型教材，从动态系统和贝叶斯滤波讲到潜在想象、视频生成与空间建模，最后用机器人、自动驾驶和综合实验讨论如何评价模型。
+打开第一章，拖动动作滑块，再把训练数据换成「只有滑行」。三条原本不同的轨迹会重合。读到第二十章，你可以自己训练这台预测器，找出它为何看不出动作的区别。
 
-**5 篇 · 20 章 · 108 节 · 145 道习题及解答 · 10 个交互实验**
+[阅读全书 PDF](世界模型原理与方法.pdf)　·　[阅读 Markdown](世界模型原理与方法.md)　·　[下载离线交互版](https://github.com/2023cghacker/worldmodel-book/raw/refs/heads/main/index.html)
 
-[下载 PDF](世界模型原理与方法.pdf) · [阅读 Markdown](世界模型原理与方法.md) · [获取离线网页版](index.html)
+下载 `index.html` 后用浏览器打开。左右方向键可以翻章。图表、实验和三段短片随正文出现，拖动滑块可以改变推演过程。文献与作者演示链接需要联网。
 
-> 下载 `index.html` 后用浏览器打开。按章节翻页，交互图表、滑块和短片直接显示在对应小节中，可离线使用。
+## 二十章怎么读
 
-## 全书路线
+| 篇 | 贯穿的问题 | 方法与证据 |
+| --- | --- | --- |
+| 1–4　认识世界模型 | 换一个动作，未来会怎样？ | World Models、Genie、PETS、MBPO，比较动作覆盖、概率校准和滚动误差 |
+| 5–8　从像素学习状态 | 遮挡之后还能追踪物体吗？ | PlaNet、VAE、MDN-RNN、DINO-WM、V-JEPA 2，从观测推断状态、预测特征 |
+| 9–12　在模型里决策 | 怎样给一条尚未走过的路线打分？ | TD-MPC、DreamerV3、Dreamer 4、MuZero，比较价值估计、想象训练和树搜索 |
+| 13–16　生成与空间记忆 | 压缩之后还记得哪些细节？ | IRIS、CompACT、DIAMOND、Genie、WorldScore，观察生成成本、可控性和空间一致性 |
+| 17–20　真机、评测与复现 | 怎样从模型分数走到任务验收？ | V-JEPA 2-AC、Waymo、WorldArena，核对真机试验、场景偏移与配对评测 |
 
-| 篇章 | 你会学到什么 |
-| :--- | :--- |
-| **01 · 观测、动作与预测**（第 1–4 章） | 如何表示系统状态，识别动作效应，并分析预测误差在多步推演中的传播。 |
-| **02 · 状态估计与表征学习**（第 5–8 章） | 如何用贝叶斯滤波、变分推断和循环状态空间模型，从不完整的观测中估计状态。 |
-| **03 · 模型驱动的序列决策**（第 9–12 章） | 如何利用轨迹优化、模型预测控制、潜在想象与搜索来选择动作。 |
-| **04 · 视频生成与空间建模**（第 13–16 章） | 如何在离散序列或连续空间中预测视频，再通过潜在动作、空间记忆与三维一致性组织交互。 |
-| **05 · 应用、评价与研究复现**（第 17–20 章） | 如何分析机器人操作与自动驾驶场景，设计评估，并复核综合实验中的结论。 |
+正文之后收录二十章配套讲义、习题与解答。网页版每章末尾可直接进入对应推导。
 
-想快速理解模型怎样参与决策，可以从第 9–12 章开始，再用第 4 章补上误差传播。读到有滑块的小节时，可以结合公式和习题观察参数变化。
-
-## 随正文阅读的交互实验
-
-读到对应小节即可调节参数，也可以播放参数变化来观察图表。第 17.1 节的传感器同步短片与实验同页显示。
-
-| 主题 | 可操作的实验 |
-| :--- | :--- |
-| 状态估计与决策 | 高斯更新（7.2）、目标排序（8.5）、折扣回报（9.2）、λ 回报（11.3）、搜索分支（12.2） |
-| 生成与应用 | 扩散加噪（14.1）、编码标定（15.4）、传感器同步（17.1）、跟车响应（18.4）、多次抽样（19.2） |
-
-交互图表使用书中的教学算例。调整参数时，可以先预测变化方向，再用图表检查推导。
-
-## 复核书中算例
+## 复现随书实验
 
 使用 Python 3.10 或更新版本，在仓库根目录运行。
 
 ```bash
-python experiments/corridor.py
-python experiments/checks.py
-python experiments/chapter20.py
+python experiments/cart.py
 ```
 
-- [走廊算例](experiments/corridor.py)贯穿第 4–8 章，在同一个场景中比较路径枚举、变分下界、路径重加权和状态聚合。
-- [数值检查](experiments/checks.py)覆盖第 9–20 章，参考输出保存在 [verified.txt](experiments/verified.txt)。
-- [综合实验](experiments/chapter20.py)对应第 20 章，随书结果见 [results.csv](experiments/results.csv)。
+[训练程序](experiments/cart.py)用最小二乘拟合小车动力学，再逐步规划。五个训练种子各自使用 32 个独立测试起点。表中是本书的线性模拟实验，逐试验数据见 [cart.json](experiments/cart.json)。
 
-## 构建与维护
+| 训练集 | 测试惯性系数 | 八步位置 RMSE | 十二拍停车成功 |
+| --- | ---: | ---: | ---: |
+| 含加减速 | 0.80 | 0.0097 | 89/160 |
+| 含加减速 | 0.95 | 0.8246 | 74/160 |
+| 只有滑行 | 0.80 | 1.4065 | 0/160 |
+| 只有滑行 | 0.95 | 2.0683 | 2/160 |
 
-`source/master.json` 保存正文结构，`source/fig.json` 保存纸面插图数据，`addon/` 保存网页实验及短片。修改网页后运行以下命令，重新生成 `index.html` 和 Markdown 书稿，再检查章节翻页、正文中的交互图表和第 17.1 节短片。
+第 17 章的真实机器人数据引自 [V-JEPA 2 论文表 2、表 3](https://arxiv.org/html/2506.09985v1)。设备实训部分给出采集、回放、动作对齐和闭环验收步骤。
+
+配套讲义另含[走廊算例](experiments/corridor.py)、[数值复核](experiments/checks.py)与[重力消融](experiments/chapter20.py)。对应输出见 [verified.txt](experiments/verified.txt) 和 [results.csv](experiments/results.csv)。
+
+## 构建教材
+
+正文位于 [lessons.txt](source/lessons.txt)，配套讲义位于 [master.json](source/master.json)。网页和 Markdown 共用正文。PDF 从网页版排印，保留架构图与交互图的默认状态。
+
+在装有 Microsoft Edge 和中文字体的 Windows 环境中执行以下命令。
 
 ```bash
+python -m pip install playwright
 python source/web.py
+python source/print_book.py
 ```
 
-<details>
-<summary>在 Windows 上重新排版 PDF</summary>
+若更新小车实验数据，可用 `python -m pip install Pillow imageio-ffmpeg` 安装视频生成依赖，再运行 `python source/cart_film.py`，最后重新构建教材。视频使用拟合模型的轨迹生成。
 
-使用 Python 3.10 或更新版本。字体配置见 [source/press.py](source/press.py)。先备份现有 PDF，构建后复核目录页码及图文位置。
-
-```bash
-python -m pip install reportlab pypdf
-python source/finish.py 12.25 20.4
-python source/web.py
-```
-
-排版程序生成 PDF 和 `source/positions.json`。
-
-</details>
-
-维护分支为 `world-model-handoff`。Stock 在 `2203e9a` 交付二十章修订稿及配套算例，Kaven 在 `1656908` 加入交互实验、同步短片和离线构建。
+项目沿革见 [Stock 的配套讲义与算例](https://github.com/2023cghacker/worldmodel-book/commit/2203e9a)和 [Kaven 的交互实验与短片](https://github.com/2023cghacker/worldmodel-book/commit/1656908)。

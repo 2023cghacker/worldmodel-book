@@ -21,6 +21,13 @@ document.addEventListener('click',e=>{
 if('scrollRestoration'in history)history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>move(location.hash.slice(1)));
 window.addEventListener('hashchange',()=>move(location.hash.slice(1)));
+document.addEventListener('keydown', event => {
+ if(dialog.open || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey ||
+    event.target.closest('input,select,video,button,textarea,[contenteditable]')) return;
+ if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+ const side=event.key==='ArrowRight'?'last':'first';
+ document.querySelector('article:not([hidden]) footer > a:'+side+'-child')?.click();
+});
 one('font').onclick=()=>{const s=document.documentElement.style;s.setProperty('--sz',s.getPropertyValue('--sz')==='21px'?'':s.getPropertyValue('--sz')?'21px':'20px')};
 all('[data-lab]').forEach(connectLab);
 move(location.hash.slice(1)||'ch1');
